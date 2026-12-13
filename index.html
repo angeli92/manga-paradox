@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Sparkle Anime Club 🌸</title>
+  <style>
+    :root {
+      --pink: #ff78b9;
+      --light-pink: #ffe4f3;
+      --purple: #a77bff;
+      --lavender: #eee5ff;
+      --yellow: #ffe879;
+      --blue: #8edcff;
+      --dark: #56375e;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 12% 12%, #fff 0 4px, transparent 5px),
+        radial-gradient(circle at 80% 20%, #fff 0 5px, transparent 6px),
+        linear-gradient(135deg, #ffe6f4, #eee5ff, #dff6ff);
+      background-size: 70px 70px, 100px 100px, auto;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 20px 22px;
+      background: linear-gradient(90deg, #ff92c6, #b996ff, #7edcff);
+      color: white;
+      border-bottom: 6px dashed white;
+      text-shadow: 2px 2px 0 rgba(103, 51, 114, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .sparkles {
+      font-size: 1.7rem;
+      letter-spacing: 6px;
+      margin-top: 12px;
+    }
+
+    .container {
+      width: min(1050px, 92%);
+      margin: 25px auto 55px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab-button {
+      border: 3px solid white;
+      background: var(--white);
+      color: var(--dark);
+      padding: 11px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      box-shadow: 0 4px 0 rgba(114, 70, 129, 0.12);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .tab-button:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      background: var(--yellow);
+    }
+
+    .tab-button.active {
+      background: var(--pink);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid white;
+      border-radius: 25px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(119, 74, 140, 0.16);
+      animation: popIn 0.35s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h2 {
+      color: #e74c9a;
+      text-align: center;
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    h3 {
+      color: #8260c8;
+    }
+
+    .welcome-box,
+    .safety-box {
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .welcome-box {
+      background: linear-gradient(135deg, #fff3a9, #ffe2f1);
+      border: 3px dashed #ff9cc9;
+    }
+
+    .safety-box {
+      background: #e5f7ff;
+      border: 3px dashed #75c9ef;
+    }
+
+    .anime-grid,
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      border: 3px solid white;
+      box-shadow: 0 5px 0 rgba(107, 65, 124, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card .emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin: 5px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .pink-card { background: #ffe0ef; }
+    .purple-card { background: #eee4ff; }
+    .yellow-card { background: #fff6bd; }
+    .blue-card { background: #dff5ff; }
+    .mint-card { background: #dcfff0; }
+    .peach-card { background: #ffe6d6; }
+
+    .activity-card button,
+    .comment-form button {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 #7955bb;
+      transition: transform 0.15s;
+    }
+
+    .activity-card button:hover,
+    .comment-form button:hover {
+      transform: translateY(-2px);
+      background: var(--pink);
+    }
+
+    .activity-card button:active,
+    .comment-form button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    #challenge-result {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 20px 0 0;
+      min-height: 28px;
+      color: #ba4587;
+    }
+
+    .quiz-box {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f5edff, #ffe6f2);
+      border: 3px dotted #b785e8;
+    }
+
+    .quiz-option {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      background: white;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .quiz-option:hover {
+      background: #fff4aa;
+    }
+
+    #quiz-result {
+      font-weight: bold;
+      text-align: center;
+      color: #c34b91;
+      min-height: 25px;
+    }
+
+    .drawing-box {
+      text-align: center;
+      background: #fff0f8;
+      border: 3px dashed #ff9aca;
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .drawing-box textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      border: 3px solid #ffd0e7;
+      border-radius: 15px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+
+    .comments {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .comment-form {
+      background: #f3eaff;
+      padding: 20px;
+      border-radius: 20px;
+      border: 3px dashed #b988ed;
+    }
+
+    .comment-form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+      width: 100%;
+      margin-top: 5px;
+      border: 2px solid #edb8d5;
+      border-radius: 12px;
+      padding: 10px;
+      font: inherit;
+    }
+
+    .comment-form textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .comment-form button {
+      margin-top: 14px;
+    }
+
+    #comment-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 22px;
+    }
+
+    #comment-list li {
+      background: #fff;
+      margin: 12px 0;
+      padding: 16px;
+      border-left: 7px solid var(--pink);
+      border-radius: 13px;
+      box-shadow: 0 3px 10px rgba(115, 78, 126, 0.1);
+    }
+
+    .comment-name {
+      color: #a852af;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #704c79;
+      font-weight: bold;
+    }
+
+    .tiny-note {
+      font-size: 0.88rem;
+      color: #735c7b;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌸 Sparkle Anime Club 🌸</h1>
+    <p>A super fun club for anime friends, art, games, and good vibes!</p>
+    <div class="sparkles">✨ 🎀 ⭐ 🌈 🐱 ⭐ 🎀 ✨</div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Anime Club Tabs">
+      <button class="tab-button active" onclick="openTab('home', this)">🏠 Home</button>
+      <button class="tab-button" onclick="openTab('favorites', this)">💖 Favorites</button>
+      <button class="tab-button" onclick="openTab('activities', this)">🎨 Activities</button>
+      <button class="tab-button" onclick="openTab('quiz', this)">🧠 Mini Quiz</button>
+      <button class="tab-button" onclick="openTab('comments', this)">💌 Club Comments</button>
+    </nav>
+
+    <section id="home" class="tab-content active">
+      <h2>Welcome, Anime Stars! ✨</h2>
+
+      <div class="welcome-box">
+        <h3>🎀 What is Sparkle Anime Club?</h3>
+        <p>
+          This is a happy place for friends who love anime, drawing, making up
+          stories, sharing favorite characters, and being kind to each other!
+        </p>
+      </div>
+
+      <div class="safety-box">
+        <h3>🛡️ Club Safety Rules</h3>
+        <ul>
+          <li>Be kind and do not tease anyone.</li>
+          <li>Never share your full name, address, phone number, school, or passwords online.</li>
+          <li>Ask a parent, teacher, or trusted grown-up before posting online.</li>
+          <li>Keep comments friendly, cheerful, and age-appropriate.</li>
+        </ul>
+      </div>
+
+      <h3>🌟 This Week’s Club Mission</h3>
+      <p>
+        Pick a favorite anime character and create a cute magical accessory for
+        them: a bow, charm, sword design, cape, pet, snack, or sparkle power!
+      </p>
+    </section>
+
+    <section id="favorites" class="tab-content">
+      <h2>Our Favorite Anime World! 💖</h2>
+      <p style="text-align:center;">Click around and talk about the characters you think are awesome!</p>
+
+      <div class="anime-grid">
+        <article class="card pink-card">
+          <span class="emoji">🌟🎀</span>
+          <h3>Lucky Star</h3>
+          <p>Lots of silly school-friend fun, snacks, games, and cute everyday adventures!</p>
+        </article>
+
+        <article class="card purple-card">
+          <span class="emoji">🌙✨</span>
+          <h3>Madoka Magica</h3>
+          <p>Magical-girl sparkles, wishes, friendship, and mysterious adventures.</p>
+        </article>
+
+        <article class="card yellow-card">
+          <span class="emoji">🍥🥷</span>
+          <h3>Naruto</h3>
+          <p>Ninjas train hard, care about their friends, and never give up!</p>
+        </article>
+
+        <article class="card blue-card">
+          <span class="emoji">🕶️⚡</span>
+          <h3>Gojo</h3>
+          <p>A powerful teacher with super cool energy and a very recognizable style!</p>
+        </article>
+
+        <article class="card mint-card">
+          <span class="emoji">💥🦸</span>
+          <h3>My Hero Academia</h3>
+          <p>Young heroes learn about bravery, teamwork, and using their powers for good.</p>
+        </article>
+
+        <article class="card peach-card">
+          <span class="emoji">🔥⚔️</span>
+          <h3>Demon Slayer</h3>
+          <p>Epic adventures, sword skills, determination, and caring for family and friends.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities" class="tab-content">
+      <h2>Fun Club Activities! 🎨</h2>
+
+      <div class="activity-grid">
+        <article class="card activity-card pink-card">
+          <span class="emoji">🖍️</span>
+          <h3>Character Drawing Day</h3>
+          <p>Draw your favorite character wearing a fancy party outfit or magical costume.</p>
+          <button onclick="showChallenge('Draw a character with rainbow hair, a tiny pet, and sparkly shoes!')">
+            Give Me a Drawing Idea!
+          </button>
+        </article>
+
+        <article class="card activity-card purple-card">
+          <span class="emoji">📖✨</span>
+          <h3>Create a Magical Power</h3>
+          <p>Make up a power with a name, color, sound effect, and one helpful rule.</p>
+          <button onclick="showChallenge('Power challenge: Invent a friendship power that helps someone feel brave!')">
+            Give Me a Power Challenge!
+          </button>
+        </article>
+
+        <article class="card activity-card yellow-card">
+          <span class="emoji">🎭</span>
+          <h3>Anime Charades</h3>
+          <p>Act out a ninja, magical girl, hero, sleepy student, or sword fighter without talking!</p>
+          <button onclick="showChallenge('Charades idea: Pretend you are discovering you have a brand-new superpower!')">
+            Pick a Charade!
+          </button>
+        </article>
+
+        <article class="card activity-card blue-card">
+          <span class="emoji">🍙</span>
+          <h3>Snack & Sketch</h3>
+          <p>Have a grown-up help make a fun snack, then draw it as an anime food item!</p>
+          <button onclick="showChallenge('Snack sketch idea: Draw a smiling rice ball with a tiny bow and superhero cape!')">
+            Give Me a Snack Idea!
+          </button>
+        </article>
+      </div>
+
+      <p id="challenge-result">Click a button for a surprise activity idea! 🌈</p>
+
+      <div class="drawing-box">
+        <h3>📝 My Anime Story Idea</h3>
+        <p>Write a tiny story idea here. You can save it by copying it into a notebook!</p>
+        <textarea placeholder="Once upon a time, my anime hero..."></textarea>
+      </div>
+    </section>
+
+    <section id="quiz" class="tab-content">
+      <h2>Mini Anime Friendship Quiz! 🧠</h2>
+
+      <div class="quiz-box">
+        <h3>What makes someone a great anime teammate?</h3>
+
+        <label class="quiz-option">
+          <input type="radio" name="quiz" value="nice" />
+          Being kind, brave, and helping friends
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="quiz" value="mean" />
+          Being mean and never sharing
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="quiz" value="bossy" />
+          Bossing everyone around all the time
+        </label>
+
+        <button onclick="checkQuiz()">Check My Answer!</button>
+        <p id="quiz-result"></p>
+      </div>
+
+      <div class="welcome-box">
+        <h3>🌈 Extra Question for Friends</h3>
+        <p>
+          If you could have one anime-style power to help the world, what would it be?
+          Flying? Healing? Talking to animals? Making flowers grow? Super-speed cleaning?
+        </p>
+      </div>
+    </section>
+
+    <section id="comments" class="tab-content">
+      <h2>Club Comments 💌</h2>
+
+      <div class="comments">
+        <p style="text-align:center;">
+          Share a kind message, favorite character, drawing idea, or club activity suggestion!
+        </p>
+
+        <form class="comment-form" onsubmit="addComment(event)">
+          <label for="name">Your nickname (not your real full name!)</label>
+          <input id="name" maxlength="20" placeholder="Example: StarMochi" required />
+
+          <label for="message">Your friendly comment</label>
+          <textarea id="message" maxlength="200" placeholder="My favorite character is..." required></textarea>
+
+          <button type="submit">Post My Friendly Comment! 🌸</button>
+          <p class="tiny-note">
+            Reminder: Keep personal information private and ask a trusted grown-up before posting online.
+          </p>
+        </form>
+
+        <ul id="comment-list">
+          <li>
+            <span class="comment-name">SakuraSparkle:</span>
+            I want to draw a magical-girl team with rainbow capes! ✨
+          </li>
+          <li>
+            <span class="comment-name">NinjaNoodle:</span>
+            Anime charades sounds super fun! 🍥
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with friendship, creativity, and lots of sparkles! 🌸✨
+  </footer>
+
+  <script>
+    function openTab(tabId, button) {
+      document.querySelectorAll(".tab-content").forEach(function(tab) {
+        tab.classList.remove("active");
+      });
+
+      document.querySelectorAll(".tab-button").forEach(function(btn) {
+        btn.classList.remove("active");
+      });
+
+      document.getElementById(tabId).classList.add("active");
+      button.classList.add("active");
+    }
+
+    function showChallenge(message) {
+      document.getElementById("challenge-result").textContent = "✨ " + message;
+    }
+
+    function checkQuiz() {
+      const answer = document.querySelector('input[name="quiz"]:checked');
+      const result = document.getElementById("quiz-result");
+
+      if (!answer) {
+        result.textContent = "Pick an answer first, anime friend! 🌸";
+      } else if (answer.value === "nice") {
+        result.textContent = "Correct! A great teammate is kind, brave, and helpful! ⭐";
+      } else {
+        result.textContent = "Not quite! The best heroes and friends try to be kind and helpful. 💖";
+      }
+    }
+
+    function addComment(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("name");
+      const messageInput = document.getElementById("message");
+      const commentList = document.getElementById("comment-list");
+
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name || !message) return;
+
+      const comment = document.createElement("li");
+      const nameSpan = document.createElement("span");
+
+      nameSpan.className = "comment-name";
+      nameSpan.textContent = name + ": ";
+
+      comment.appendChild(nameSpan);
+      comment.appendChild(document.createTextNode(message));
+
+      commentList.prepend(comment);
+
+      nameInput.value = "";
+      messageInput.value = "";
+    }
+  </script>
+</body>
+</html>
